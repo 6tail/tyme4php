@@ -84,8 +84,16 @@ class SolarTime extends SecondUnit
     function getTerm(): SolarTerm
     {
         $term = $this->getSolarDay()->getTerm();
-        if ($this->isBefore($term->getJulianDay()->getSolarTime())) {
-            $term = $term->next(-1);
+        $precise = $term->getJulianDay();
+        if ($this->isBefore($precise->getSolarTime())) {
+            return $term->next(-1);
+        }
+        $current = $this->getJulianDay()->getDay();
+        if ($current >= $precise->getDay() + 14) {
+            $next = $term->next(1);
+            if ($current >= $next->getJulianDay()->getDay()) {
+                return $next;
+            }
         }
         return $term;
     }

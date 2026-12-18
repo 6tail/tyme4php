@@ -22,4 +22,11 @@ class SolarTimeTest extends TestCase
         $this->assertEquals('13:05:20', $time->getName());
         $this->assertEquals('14:06:01', $time->next(3641)->getName());
     }
+
+    function test2()
+    {
+        $time = SolarTime::fromYmdHms(1883, 10, 8, 23, 30, 0);
+        $this->assertEquals('寒露', $time->getTerm()->getName());
+        $this->assertEquals('壬戌', $time->getLunarHour()->getEightChar()->getMonth()->getName());
+    }
 }
